@@ -1,0 +1,206 @@
+
+HACKATHON INTERNE
+Refonte du site Ailix Consulting
+
+Brief complet & cahier des charges
+Document confidentiel — Usage interne uniquement
+
+Ailix Consulting — Février 2026
+ 
+1) Contexte
+Demain, nous organisons un hackathon interne avec un objectif clair : reconcevoir le site Ailix Consulting pour qu’il devienne une vitrine premium, ultra-convaincante commercialement et techniquement exemplaire.
+Le nouveau site doit :
+•	Impressionner immédiatement par son UI/UX
+•	Clarifier sans ambiguïté notre offre commerciale
+•	Maximiser la conversion (prise de contact, prise de rendez-vous, demande d’audit)
+•	Performer sur les fondamentaux SEO, vitesse, accessibilité et crédibilité
+
+2) Source de vérité métier
+Cette section synthétise, de façon exhaustive, les informations actuellement présentes dans le code et qui doivent être respectées dans les propositions.
+2.1 Positionnement d’entreprise
+•	Nom : Ailix Consulting
+•	Nature : cabinet de développement informatique spécialisé en IA, automatisation et vibecoding
+•	Promesse centrale : équipe technique IA externalisée clé en main (développeurs + chef de projet + expert IA)
+•	Positionnement concurrentiel : alternative aux ESN classiques, aux freelances et au recrutement interne
+2.2 Promesses et preuves clés
+•	Leader du Vibecoding
+•	40% plus rapide et 40% moins cher
+•	ROI moyen : 300%
+•	Amortissement moyen : 6 mois
+•	60+ projets réalisés
+•	22,1M€ d’économies générées
+•	Paiement 100% mensuel, 0€ d’acompte
+•	Code 100% propriété client, sans vendor lock-in
+•	Souveraineté française : hébergement France (Scaleway), conformité RGPD
+•	Réponse sous 24h et accompagnement humain (formation + conduite du changement)
+2.3 Modèle d’engagement commercial
+•	Équipe dédiée et flexible (1 à plusieurs développeurs selon besoin)
+•	Coordination incluse (chef de projet technique)
+•	Expertise IA stratégique incluse
+•	Flexibilité de charge (priorisation, pause/reprise selon besoins)
+•	Modèle de coûts orienté prévisibilité (mensualités fixes, sans acompte)
+Comparaison vs alternatives
+Critère	Équipe interne	Freelances	Ailix
+Mise en place	Complexe (2-3 mois)	Sourcing difficile	Immédiat
+Management	À votre charge	Coordination nécessaire	Inclus (chef de projet)
+Coûts & risques sociaux	Élevés (charges, CDI)	Moyens	Zéro risque social
+Expertise IA stratégique	Variable	Selon profil	Expert dédié inclus
+Flexibilité	Limitée	Bonne	Maximale (pause/reprise)
+Comparaison Vibecoding vs alternatives
+Critère	No-code/Low-code	Code traditionnel	Vibecoding (Ailix)
+Rapidité	Rapide	Lente	+40% plus rapide
+Coût développement	Moyens	Élevés	-40% moins cher
+Sur-mesure	Très limité	Total	Sans limites
+Vendor lock-in	Élevé	Aucun	Aucun
+Propriété du code	Non	Oui	100% client
+Évolutivité	Contrainte	Maximale	Maximale
+Fiabilité	Limitée	Très bonne	Excellente
+2.4 Offre de services (6 piliers)
+1. Conseil & stratégie IA
+•	Audit de maturité IA
+•	Identification des use cases prioritaires
+•	Roadmap + estimation ROI/budget
+•	Conduite du changement
+2. Formation & accompagnement
+•	Formation sur-mesure (pratique, apprentissage, stratégique, participatif)
+•	Ateliers de co-création
+•	Montée en compétence des équipes
+3. Développement d’automatisations
+•	RPA, no-code/low-code, automatisation intelligente
+•	Cas d’usage : emails/documents, synchronisation systèmes, reporting, workflows
+•	Gains annoncés : temps, réduction d’erreurs, ROI
+4. Intégration IA
+•	LLM, agents IA, RAG, interconnexions API
+•	Cas d’usage : support client intelligent, analyse documentaire, assistant interne, recommandations
+5. Développement d’applications (Vibecoding)
+•	Applications internes, ERP/hubs centralisés, interfaces innovantes
+•	Principes : sur-mesure, évolutif, responsive, sécurisé, sans lock-in
+6. Data & Machine Learning
+•	Pipelines de données, modèles ML, analytics/BI
+•	Use cases : prédiction, détection d’anomalies, recommandation, pilotage data-driven
+2.5 Méthodologie de transformation
+•	Audit des opportunités (1 mois)
+•	Quick Wins + stratégie globale (6 mois + cadrage en parallèle)
+•	Déploiement IA progressif (2 à 3 ans)
+Logique de parcours : premiers résultats rapides, puis transformation durable à l’échelle de l’organisation.
+2.6 Verticales couvertes
+•	Administrations publiques
+•	Cabinets d’experts comptables
+•	Organismes de formation
+•	Santé
+•	PME industrielles
+•	Services & conseil
+Chaque verticale est adressée avec des enjeux métier explicites (gestion documentaire, maintenance prédictive, parcours adaptatifs, optimisation opérationnelle, etc.).
+2.7 Études de cas
+Étude de cas	Résultat 1	Résultat 2	Résultat 3
+Automatisation Comptable	80% de temps gagné	99,5% de précision	ROI 300%
+Hub Formation IA	+150% d’engagement	90% de completion	4,8/5 de satisfaction
+Assistant IA Administratif	Disponibilité 24/7	95% de résolution	-60% de coûts
+2.8 Références et crédibilité
+Références clients/partenaires : Kuehne + Nagel, Ministère de l’Intérieur, Région Occitanie, Département Pyrénées-Orientales, OGF, Groupe Rand, Lacroix Savac, Aravati, Oreegami, Teaminside, Leader Occitanie.
+Présence géographique : Montpellier (siège) + Paris, intervention nationale.
+2.9 Équipe
+•	Alexandre Cougnenc — Directeur général (expert IA/LLM/vibecoding)
+•	Thomas Latronche — Chef de projet IA & Vibecoder
+•	Julien Welschinger-Hueber — Vibecodeur Full-Stack & expert RPA
+•	Guillaume Guichard — Vibecodeur Full-Stack
+•	Lucas Porrini — Vibecoder Fullstack  
+•	Jonathan Leone — Vibecoder Fullstack développeur
+•	Mohamed Metlas — Expert lowcoding
+•	+ experts complémentaires
+2.10 Stack technique
+•	Front : React, TypeScript, Tailwind CSS, Next.js
+•	Back/Data : Supabase, PostgreSQL, API REST, Edge Functions, Python
+•	IA/LLM : Gemini 3.0 PRO, Claude 4.5, GPT-5, Mistral, Groq, Cerebras (90+ modèles)
+•	RAG & Knowledge Base : Vector DB, Embeddings (Mistral Embed), Semantic Search
+•	Automatisation : N8N, Make, Power Automate, Zapier, Webhooks
+•	OCR : Claude OCR
+•	Outils Vibecoding : Cursor, Lovable, Bolt, GitHub Copilot
+•	Infra/Delivery : Scaleway (France), Netlify, OVH, Azure, GCP, CI/CD
+•	ML : Scikit-learn, TensorFlow, PyTorch, AutoML
+•	BI : Power BI, Tableau, dashboards custom
+2.11 Coordonnées & informations légales
+Élément	Valeur
+Entité juridique	Ailix.AI
+SIRET	980 965 297 00024
+Siège social	10 Place Françoise Héritier, 34000 Montpellier
+Agence Paris	Île-de-France
+Intervention	Nationale (toute la France)
+Email	contact@ailix.ai
+Téléphone	06 32 45 53 72
+Site actuel	https://ailixconsulting.com
+LinkedIn	linkedin.com/company/ailix-consulting
+2.12 Messages de marque à préserver
+•	Souveraineté et conformité (France, RGPD)
+•	Rapidité + fiabilité (pas de compromis entre innovation et robustesse)
+•	Sur-mesure, ownership du code, zéro lock-in
+•	Orientation résultats (ROI, gains mesurables, KPI)
+•	Approche humaine (co-création, formation, accompagnement du changement)
+
+
+3) Objectif du hackathon
+Concevoir le meilleur site possible pour Ailix Consulting, combinant :
+1.	Excellence visuelle (niveau agence premium / tech de pointe)
+2.	Clarté business (offre lisible en moins de 30 secondes)
+3.	Puissance commerciale (arguments, preuves, CTA, parcours de conversion)
+4.	Excellence d’exécution web (SEO, performances, accessibilité, qualité technique)
+
+4) Périmètre attendu des équipes
+4.1 Parcours/pages minimales
+•	Home
+•	Nos services (avec détail des 6 offres)
+•	Verticales (6 secteurs)
+•	Études de cas (3 cas)
+•	Qui sommes-nous / Notre approche
+•	Contact (prise de rendez-vous / lead capture)
+4.2 Exigences de contenu
+•	Reprendre fidèlement le positionnement et les claims existants
+•	Structurer les preuves (chiffres, cas d’usage, logos, méthodologie)
+•	Clarifier les différences vs ESN / freelances / équipe interne
+•	Mettre en avant la proposition commerciale de paiement mensuel sans acompte
+4.3 Exigences d’UX
+•	Navigation ultra claire
+•	Message de valeur immédiatement compréhensible
+•	CTA visibles et contextualisés (audit, échange, démonstration)
+•	Parcours mobile irréprochable
+
+5) Critères d’évaluation
+Critère	Pts	Attendus
+UI / DA / Impact visuel	25	Niveau «wow», identité forte, cohérence graphique, micro-interactions
+Clarté de l’offre commerciale	20	Compréhension immédiate des services et différenciants
+Efficacité business & conversion	20	Argumentaire convaincant, preuves hiérarchisées, CTA/funnel performants
+SEO stratégique	15	Architecture de contenu, métadonnées, sémantique, maillage
+Performance & qualité technique	10	Lighthouse, Core Web Vitals, code propre, maintenabilité
+Accessibilité, conformité, confiance	5	A11y, RGPD/confiance, lisibilité, crédibilité
+Innovation utile	5	Idées nouvelles pertinentes, effet business concret
+Total	100	
+
+6) Livrables attendus par équipe
+1.	Prototype fonctionnel (URL de démo)
+2.	Code source (repo/branche)
+3.	Justification des choix : ce qui a été priorisé et pourquoi cela sert la conversion et la marque
+7) Règles du hackathon
+•	Respect strict du socle métier Ailix (activité, services, positionnement, promesses)
+•	Liberté de proposition sur le design, l’UX, le storytelling et la stack front
+•	Utilisation de l’IA autorisée et encouragée : Cursor, Copilot, Claude, ChatGPT, Lovable, Bolt… C’est notre métier, prouvez-le
+•	Templates et boilerplates autorisés comme point de départ
+•	Interdit de dégrader les fondamentaux : lisibilité, performance, SEO, crédibilité
+•	Le rendu final doit être présentable à un prospect réel
+
+
+
+
+
+8) Ressources à disposition
+Assets visuels
+•	Logos clients : 
+•	Logo Ailix : 
+Ici : https://ailixai-my.sharepoint.com/:f:/g/personal/ac_ailix_ai/IgDd5GpD9q5XQJq3MNOFuS1kAfWadu9tSxddEuy9avd6Yyc?e=mnkgXW
+
+
+11) Résultat attendu du hackathon
+À l’issue de la journée, nous devons avoir :
+1.	Une ou plusieurs propositions de site prêtes à industrialiser
+2.	Un choix clair de direction créative et commerciale
+3.	Un plan court de mise en production (priorités, quick wins, itérations
+

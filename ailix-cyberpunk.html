@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AILIX CONSULTING — Equipe technique IA externalisee</title>
+<meta name="description" content="Ailix Consulting : equipe technique IA externalisee cle en main. Vibecoding, automatisation, integration IA. +40% rapidite, -40% cout."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--cyan:#00f0ff;--cyan2:#00b8d4;--cyan-g:rgba(0,240,255,0.15);--cyan-dim:rgba(0,240,255,0.06);
+--mag:#ff2d95;--mag-g:rgba(255,45,149,0.15);--mag-dim:rgba(255,45,149,0.06);
+--grn:#39ff14;--grn-g:rgba(57,255,20,0.15);--grn-dim:rgba(57,255,20,0.06);
+--red:#ff003c;--amber:#ffab00;
+--bg:#000000;--bg2:#050509;--bg3:#0a0a12;
+--card:rgba(5,5,12,0.8);--card-h:rgba(8,8,18,0.9);
+--txt:#c8d0e0;--txt2:#6a7590;--txt3:#3d4560;
+--bdr:rgba(0,240,255,0.07);--bdr2:rgba(0,240,255,0.15);
+}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--cyan) #000}
+body{font-family:'Inter',system-ui,sans-serif;background:#000;color:var(--txt);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:#000}::-webkit-scrollbar-thumb{background:var(--cyan)}
+::selection{background:rgba(0,240,255,0.15);color:var(--cyan)}
+
+/* ===== MATRIX RAIN ===== */
+#matrixC{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ===== WEBGL PARTICLES ===== */
+#partC{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* ===== SCAN + GRAIN ===== */
+.scan{position:fixed;inset:0;z-index:2;pointer-events:none;
+background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,240,255,0.007) 2px,rgba(0,240,255,0.007) 4px);opacity:0.6}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0.035;mix-blend-mode:screen;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+background-size:128px}
+.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;
+background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,0.5) 100%)}
+
+/* ===== CURSOR ===== */
+.cur-d{position:fixed;width:5px;height:5px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:10001;
+box-shadow:0 0 12px var(--cyan),0 0 24px var(--cyan-g);mix-blend-mode:screen}
+.cur-r{position:fixed;width:44px;height:44px;border:1px solid rgba(0,240,255,0.35);pointer-events:none;z-index:10000;
+transition:all 0.18s cubic-bezier(0.16,1,0.3,1);mix-blend-mode:screen}
+.cur-r.hov{width:68px;height:68px;border-color:var(--cyan);background:rgba(0,240,255,0.03);border-radius:4px}
+.cur-r.click{transform:scale(0.85)!important;border-color:var(--mag)}
+
+/* ===== HEX GRID BG ===== */
+.hex-grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.03;
+background-image:url("data:image/svg+xml,%3Csvg width='60' height='52' viewBox='0 0 60 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 16v20L30 52 0 36V16z' fill='none' stroke='%2300f0ff' stroke-width='0.5'/%3E%3C/svg%3E");
+background-size:60px 52px}
+
+/* ===== NAV ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;
+transition:all 0.4s cubic-bezier(0.16,1,0.3,1)}
+.nav.s{height:56px;background:rgba(0,0,0,0.85);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--bdr)}
+.nav-logo{font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:3px;color:var(--cyan);
+text-shadow:0 0 20px var(--cyan-g),0 0 40px rgba(0,240,255,0.05);text-decoration:none}
+.nav-logo span{color:var(--txt2);font-weight:400;font-size:0.7em;letter-spacing:1px}
+.nav-mid{display:flex;gap:32px;align-items:center}
+.nav-l{font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:500;color:var(--txt2);letter-spacing:1px;text-transform:uppercase;
+transition:all 0.3s;cursor:pointer;text-decoration:none;position:relative;padding:4px 0}
+.nav-l:hover{color:var(--cyan);text-shadow:0 0 8px var(--cyan-g)}
+.nav-l::before{content:'[';color:var(--cyan);opacity:0;transition:all 0.3s;margin-right:-4px}
+.nav-l::after{content:']';color:var(--cyan);opacity:0;transition:all 0.3s;margin-left:-4px}
+.nav-l:hover::before,.nav-l:hover::after{opacity:1;margin:0}
+.nav-btn{font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:700;padding:10px 24px;
+background:transparent;color:var(--cyan);border:1px solid var(--cyan);letter-spacing:2px;text-transform:uppercase;
+cursor:pointer;transition:all 0.4s;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.nav-btn::before{content:'';position:absolute;inset:0;background:var(--cyan);transform:translateX(-101%);transition:transform 0.4s cubic-bezier(0.16,1,0.3,1)}
+.nav-btn:hover::before{transform:translateX(0)}
+.nav-btn:hover{color:#000}
+.nav-btn em{position:relative;z-index:1;font-style:normal}
+.burg{display:none;width:28px;height:20px;flex-direction:column;justify-content:space-between;cursor:pointer;z-index:1001}
+.burg span{display:block;width:100%;height:1.5px;background:var(--cyan);transition:all 0.3s;box-shadow:0 0 6px var(--cyan-g)}
+.burg.on span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
+.burg.on span:nth-child(2){opacity:0}
+.burg.on span:nth-child(3){transform:rotate(-45deg) translate(7px,-7px)}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 48px 80px;position:relative;z-index:3;
+max-width:1400px;margin:0 auto}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:40px;width:fit-content}
+.hero-tag-box{padding:5px 16px;border:1px solid var(--grn);font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:700;
+color:var(--grn);letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 10px var(--grn-g);
+clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+background:var(--grn-dim);position:relative;animation:tagFlicker 3s infinite}
+@keyframes tagFlicker{0%,95%,100%{opacity:1}96%{opacity:0.6}97%{opacity:1}98%{opacity:0.4}}
+.hero-tag-dot{width:6px;height:6px;background:var(--grn);box-shadow:0 0 8px var(--grn),0 0 16px var(--grn-g);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(2.4rem,6.5vw,5.2rem);font-weight:900;line-height:1;letter-spacing:-1px;margin-bottom:28px}
+.hline{display:block;overflow:hidden}
+.hline-in{display:block;transform:translateY(120%);animation:lineUp 1s cubic-bezier(0.16,1,0.3,1) forwards}
+.hline:nth-child(2) .hline-in{animation-delay:.15s}
+.hline:nth-child(3) .hline-in{animation-delay:.3s}
+.hline:nth-child(4) .hline-in{animation-delay:.45s}
+@keyframes lineUp{to{transform:translateY(0)}}
+.hline-w{color:#fff;text-shadow:0 0 40px rgba(255,255,255,0.05)}
+.hline-cy{background:linear-gradient(135deg,var(--cyan),var(--mag));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+filter:drop-shadow(0 0 30px var(--cyan-g))}
+.hline-sub{font-family:'JetBrains Mono',monospace;font-size:clamp(0.7rem,1.5vw,0.85rem);font-weight:400;color:var(--txt2);
+letter-spacing:1px;-webkit-text-fill-color:var(--txt2);margin-top:8px;line-height:1.6}
+.hero-p{max-width:560px;font-size:1rem;line-height:1.85;color:var(--txt2);margin-bottom:44px;opacity:0;animation:fu .8s .6s forwards;transform:translateY(20px)}
+.hero-p strong{color:var(--cyan);font-weight:600;text-shadow:0 0 8px var(--cyan-g)}
+@keyframes fu{to{opacity:1;transform:translateY(0)}}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;align-items:center;opacity:0;animation:fu .8s .8s forwards;transform:translateY(20px)}
+.btn-cyber{font-family:'Orbitron',sans-serif;font-size:0.75rem;font-weight:700;padding:16px 40px;background:var(--cyan);color:#000;
+border:none;cursor:pointer;letter-spacing:2px;text-transform:uppercase;transition:all 0.4s;position:relative;text-decoration:none;
+clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+box-shadow:0 0 30px var(--cyan-g),inset 0 0 30px rgba(0,240,255,0.1)}
+.btn-cyber:hover{box-shadow:0 0 60px var(--cyan-g),0 0 120px rgba(0,240,255,0.08);transform:translateY(-3px);letter-spacing:3px}
+.btn-ghost2{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:500;padding:16px 36px;background:transparent;
+color:var(--txt);border:1px solid var(--bdr2);cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all 0.4s;text-decoration:none;
+clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.btn-ghost2:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);text-shadow:0 0 8px var(--cyan-g)}
+
+/* ===== HERO STATS (inline) ===== */
+.hero-stats{display:flex;gap:48px;margin-top:56px;opacity:0;animation:fu .8s 1.1s forwards;transform:translateY(20px);flex-wrap:wrap}
+.hero-stat{position:relative;padding-left:16px}
+.hero-stat::before{content:'';position:absolute;left:0;top:2px;bottom:2px;width:2px;background:linear-gradient(to bottom,var(--cyan),transparent)}
+.hs-v{font-family:'Orbitron',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;line-height:1;display:block}
+.hs-v em{font-style:normal;font-size:0.55em;color:var(--cyan)}
+.hs-l{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;display:block}
+
+/* ===== MARQUEE ===== */
+.marq{position:relative;z-index:3;padding:32px 0;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);overflow:hidden;
+background:rgba(0,240,255,0.01)}
+.marq-t{display:flex;gap:48px;animation:mq 35s linear infinite;width:max-content}
+.marq-i{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;
+white-space:nowrap;display:flex;align-items:center;gap:12px;transition:color 0.3s}
+.marq-i:hover{color:var(--cyan)}
+.marq-i::before{content:'//';color:var(--cyan);opacity:0.4}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== SECTION ===== */
+.sc{position:relative;z-index:3;padding:140px 48px;max-width:1400px;margin:0 auto}
+.sc-tag{font-family:'JetBrains Mono',monospace;font-size:0.62rem;font-weight:700;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;
+margin-bottom:20px;display:flex;align-items:center;gap:12px;text-shadow:0 0 10px var(--cyan-g)}
+.sc-tag::before{content:'>';color:var(--mag);animation:cursorBlink .8s infinite}
+@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
+.sc-h{font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.5px;line-height:1.1;
+margin-bottom:16px;color:#fff;max-width:700px}
+.sc-h em{font-style:normal;background:linear-gradient(135deg,var(--cyan),var(--mag));-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 20px var(--cyan-g))}
+.sc-p{color:var(--txt2);font-size:0.92rem;line-height:1.85;max-width:500px;margin-bottom:64px}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(60px);transition:all 1s cubic-bezier(0.16,1,0.3,1)}
+.rv.v{opacity:1;transform:none}
+[data-d="1"]{transition-delay:.1s}[data-d="2"]{transition-delay:.18s}[data-d="3"]{transition-delay:.26s}
+[data-d="4"]{transition-delay:.34s}[data-d="5"]{transition-delay:.42s}[data-d="6"]{transition-delay:.5s}
+
+/* ===== GLITCH ===== */
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;top:0;left:0;overflow:hidden;pointer-events:none}
+.glitch::before{color:var(--cyan);z-index:-1;animation:g1 3s infinite linear alternate-reverse;clip-path:inset(0 0 65% 0);transform:translate(2px,-1px)}
+.glitch::after{color:var(--mag);z-index:-1;animation:g2 2s infinite linear alternate-reverse;clip-path:inset(65% 0 0 0);transform:translate(-2px,1px)}
+@keyframes g1{0%{clip-path:inset(20% 0 60% 0)}20%{clip-path:inset(80% 0 0 0)}40%{clip-path:inset(10% 0 70% 0)}60%{clip-path:inset(50% 0 30% 0)}80%{clip-path:inset(0 0 90% 0)}100%{clip-path:inset(40% 0 40% 0)}}
+@keyframes g2{0%{clip-path:inset(60% 0 20% 0)}25%{clip-path:inset(0 0 80% 0)}50%{clip-path:inset(70% 0 10% 0)}75%{clip-path:inset(30% 0 50% 0)}100%{clip-path:inset(40% 0 40% 0)}}
+
+/* ===== SERVICES ===== */
+.srv-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--bdr)}
+.srv{background:var(--bg2);padding:48px 40px;position:relative;overflow:hidden;transition:all 0.5s cubic-bezier(0.16,1,0.3,1);cursor:default;
+border:1px solid transparent}
+.srv::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--cyan-dim),transparent);opacity:0;transition:opacity 0.5s}
+.srv::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,var(--cyan),var(--mag),transparent);transform:scaleX(0);transition:transform 0.6s cubic-bezier(0.16,1,0.3,1)}
+.srv:hover{border-color:var(--bdr2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px var(--cyan-dim)}
+.srv:hover::before{opacity:1}.srv:hover::after{transform:scaleX(1)}
+.srv-num{font-family:'Orbitron',sans-serif;font-size:2.5rem;font-weight:900;color:rgba(0,240,255,0.04);line-height:1;margin-bottom:24px;
+transition:color 0.4s}
+.srv:hover .srv-num{color:rgba(0,240,255,0.1)}
+.srv h3{font-family:'Orbitron',sans-serif;font-size:0.88rem;font-weight:700;color:#fff;margin-bottom:14px;letter-spacing:0.5px}
+.srv p{font-size:0.82rem;color:var(--txt2);line-height:1.75}
+.srv-tag{position:absolute;top:20px;right:20px;font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--cyan);
+opacity:0.3;letter-spacing:2px}
+
+/* ===== WHY AILIX ===== */
+.why-g{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--bdr)}
+.why-c{background:var(--bg2);padding:44px 40px;transition:all 0.4s;cursor:default}
+.why-c:hover{background:var(--bg3)}
+.why-icon{font-size:1.6rem;margin-bottom:20px;filter:drop-shadow(0 0 12px var(--cyan-g))}
+.why-c h3{font-family:'Orbitron',sans-serif;font-size:0.85rem;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:0.3px}
+.why-c p{font-size:0.82rem;color:var(--txt2);line-height:1.7}
+
+/* ===== TABLE ===== */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--bdr)}
+.tbl{width:100%;border-collapse:collapse;min-width:640px}
+.tbl th,.tbl td{padding:18px 24px;text-align:left;font-size:0.82rem;border-bottom:1px solid var(--bdr)}
+.tbl thead th{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--txt3);
+background:var(--bg2);padding:14px 24px}
+.tbl thead th:last-child{color:var(--grn);text-shadow:0 0 8px var(--grn-g)}
+.tbl tbody td{color:var(--txt2)}
+.tbl tbody td:first-child{color:var(--txt);font-weight:600}
+.tbl tbody td:last-child{color:var(--grn);font-weight:700;font-family:'JetBrains Mono',monospace}
+.tbl tbody tr{transition:background 0.3s}
+.tbl tbody tr:hover{background:var(--cyan-dim)}
+
+/* ===== PILLS ===== */
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:6px 16px;border:1px solid var(--bdr2);color:var(--txt2);
+letter-spacing:1px;transition:all 0.3s;cursor:default;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.pill:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);text-shadow:0 0 6px var(--cyan-g)}
+
+/* ===== CASES ===== */
+.case-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--bdr)}
+.case{background:var(--bg2);overflow:hidden;transition:all 0.5s cubic-bezier(0.16,1,0.3,1);position:relative;border:1px solid transparent}
+.case:hover{border-color:var(--bdr2);transform:translateY(-6px);box-shadow:0 24px 64px rgba(0,0,0,0.5),0 0 40px var(--mag-dim)}
+.case-top{padding:40px 36px 28px}
+.case-badge{font-family:'JetBrains Mono',monospace;font-size:0.55rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+margin-bottom:16px;display:inline-block}
+.case:nth-child(1) .case-badge{color:var(--cyan);text-shadow:0 0 8px var(--cyan-g)}
+.case:nth-child(2) .case-badge{color:var(--mag);text-shadow:0 0 8px var(--mag-g)}
+.case:nth-child(3) .case-badge{color:var(--grn);text-shadow:0 0 8px var(--grn-g)}
+.case-top h3{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:#fff;letter-spacing:0.3px}
+.case-kpis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--bdr)}
+.case-kpi{padding:24px 16px;text-align:center;border-right:1px solid var(--bdr)}
+.case-kpi:last-child{border-right:none}
+.case-v{font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;display:block;
+text-shadow:0 0 20px rgba(255,255,255,0.05)}
+.case-l{font-family:'JetBrains Mono',monospace;font-size:0.55rem;color:var(--txt3);letter-spacing:1px;text-transform:uppercase;margin-top:6px;display:block}
+
+/* ===== METHOD ===== */
+.meth-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--bdr)}
+.meth{background:var(--bg2);padding:48px 40px;position:relative;transition:all 0.4s}
+.meth:hover{background:var(--bg3)}
+.meth-num{font-family:'Orbitron',sans-serif;font-size:5rem;font-weight:900;line-height:1;
+-webkit-text-stroke:1px rgba(0,240,255,0.08);-webkit-text-fill-color:transparent;margin-bottom:24px;transition:all 0.4s}
+.meth:hover .meth-num{-webkit-text-stroke-color:var(--cyan);filter:drop-shadow(0 0 20px var(--cyan-g))}
+.meth-phase{font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;display:block}
+.meth:nth-child(1) .meth-phase{color:var(--cyan)}
+.meth:nth-child(2) .meth-phase{color:var(--mag)}
+.meth:nth-child(3) .meth-phase{color:var(--grn)}
+.meth h3{font-family:'Orbitron',sans-serif;font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:0.3px}
+.meth p{font-size:0.82rem;color:var(--txt2);line-height:1.75}
+
+/* ===== SECTORS ===== */
+.sect-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--bdr)}
+.sect{background:var(--bg2);padding:36px 32px;display:flex;gap:16px;align-items:flex-start;transition:all 0.4s;cursor:default}
+.sect:hover{background:var(--bg3)}
+.sect-ico{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+border:1px solid var(--bdr);transition:all 0.4s}
+.sect:hover .sect-ico{border-color:var(--bdr2);box-shadow:0 0 16px var(--cyan-dim)}
+.sect h3{font-size:0.88rem;font-weight:700;color:#fff;margin-bottom:4px}
+.sect p{font-size:0.78rem;color:var(--txt2);line-height:1.65}
+
+/* ===== TEAM ===== */
+.tm-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--bdr)}
+.tm{background:var(--bg2);padding:36px 24px;text-align:center;transition:all 0.4s}
+.tm:hover{background:var(--bg3)}
+.tm-av{width:56px;height:56px;margin:0 auto 16px;border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;
+font-family:'JetBrains Mono',monospace;font-size:0.78rem;font-weight:700;color:var(--cyan);transition:all 0.4s}
+.tm:hover .tm-av{border-color:var(--cyan);box-shadow:0 0 20px var(--cyan-g);text-shadow:0 0 8px var(--cyan-g)}
+.tm h3{font-size:0.85rem;font-weight:700;color:#fff;margin-bottom:4px}
+.tm p{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--txt3);letter-spacing:0.5px}
+
+/* ===== TRUST ===== */
+.trust{position:relative;z-index:3;padding:80px 48px;max-width:1400px;margin:0 auto;text-align:center}
+.trust-g{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.trust-c{font-family:'JetBrains Mono',monospace;font-size:0.62rem;padding:10px 20px;border:1px solid var(--bdr);color:var(--txt3);
+letter-spacing:2px;text-transform:uppercase;transition:all 0.3s;cursor:default}
+.trust-c:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);text-shadow:0 0 8px var(--cyan-g)}
+
+/* ===== CTA ===== */
+.cta-sec{position:relative;z-index:3;margin:0 48px;border:1px solid var(--bdr2);padding:80px 64px;display:flex;
+align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;
+background:linear-gradient(135deg,var(--cyan-dim),var(--mag-dim),var(--bg2));position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--cyan),var(--mag),var(--grn))}
+.cta-sec h2{font-family:'Orbitron',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#fff;max-width:480px;letter-spacing:-0.5px;line-height:1.15}
+.cta-sec h2 em{font-style:normal;color:var(--cyan);text-shadow:0 0 20px var(--cyan-g)}
+.cta-feats{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+.cta-f{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--txt2);display:flex;align-items:center;gap:8px;letter-spacing:1px}
+.cta-f::before{content:'[+]';color:var(--grn);font-weight:700}
+
+/* ===== CONTACT ===== */
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--bdr);overflow:hidden}
+.ct-left{background:var(--bg2);padding:56px 48px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--bdr)}
+.ct-left h3{font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:16px;letter-spacing:-0.3px}
+.ct-left>p{color:var(--txt2);font-size:0.88rem;line-height:1.8;margin-bottom:32px}
+.ct-links{display:flex;flex-direction:column;gap:14px}
+.ct-lnk{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--txt2);transition:all 0.3s;display:flex;align-items:center;gap:8px;text-decoration:none}
+.ct-lnk:hover{color:var(--cyan);text-shadow:0 0 8px var(--cyan-g)}
+.ct-lnk::before{content:'>';color:var(--cyan)}
+.ct-right{background:var(--bg2);padding:56px 48px}
+.fg{margin-bottom:12px}
+.fi{width:100%;padding:14px 18px;background:rgba(0,240,255,0.02);border:1px solid var(--bdr);color:var(--txt);
+font-family:'Inter',sans-serif;font-size:0.85rem;transition:all 0.3s;outline:none}
+.fi::placeholder{color:var(--txt3);font-family:'JetBrains Mono',monospace;font-size:0.75rem}
+.fi:focus{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 20px var(--cyan-dim)}
+textarea.fi{min-height:100px;resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fs{width:100%;padding:16px;background:var(--cyan);color:#000;font-family:'Orbitron',sans-serif;font-weight:700;font-size:0.75rem;
+letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.4s;margin-top:8px;
+clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+box-shadow:0 0 30px var(--cyan-g)}
+.fs:hover{box-shadow:0 0 60px var(--cyan-g),0 0 120px rgba(0,240,255,0.1);transform:translateY(-2px);letter-spacing:3px}
+
+/* ===== GUARANTEES ===== */
+.guar{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--bdr);margin-top:48px;border:1px solid var(--bdr)}
+.guar-i{background:var(--bg2);padding:24px;text-align:center}
+.guar-i strong{display:block;font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--cyan);margin-bottom:4px;
+text-shadow:0 0 8px var(--cyan-g)}
+.guar-i span{font-size:0.65rem;color:var(--txt3)}
+
+/* ===== FOOTER ===== */
+.foot{position:relative;z-index:3;padding:40px 48px;border-top:1px solid var(--bdr);display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;gap:16px;max-width:1400px;margin:0 auto}
+.foot-l{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--txt3);letter-spacing:0.5px}
+.foot-r{display:flex;gap:20px}
+.foot-r a{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--txt3);transition:color 0.3s;text-decoration:none}
+.foot-r a:hover{color:var(--cyan)}
+
+/* ===== COUNTDOWN ===== */
+.cd{position:fixed;inset:0;z-index:99999;display:none;justify-content:center;align-items:center;flex-direction:column;gap:24px;
+background:rgba(0,0,0,0.92);backdrop-filter:blur(32px)}
+.cd.on{display:flex}
+.cd-warn{font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:700;color:var(--red);letter-spacing:4px;text-transform:uppercase;
+animation:cdFlash 0.8s infinite;text-shadow:0 0 20px rgba(255,0,60,0.5)}
+@keyframes cdFlash{0%,100%{opacity:1}50%{opacity:0.3}}
+.cd-num{font-family:'Orbitron',sans-serif;font-size:clamp(7rem,25vw,16rem);font-weight:900;color:#fff;line-height:0.85;
+text-shadow:0 0 80px var(--cyan-g),0 0 160px rgba(0,240,255,0.05)}
+.cd-sub{color:var(--txt2);font-size:0.92rem;max-width:380px;text-align:center;line-height:1.7}
+.cd-btn{font-family:'Orbitron',sans-serif;font-size:0.72rem;font-weight:700;padding:14px 36px;background:var(--cyan);color:#000;
+border:none;cursor:pointer;letter-spacing:2px;text-transform:uppercase;transition:all 0.3s;
+clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.cd-btn:hover{box-shadow:0 0 40px var(--cyan-g);letter-spacing:3px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .srv-g,.case-g,.sect-g{grid-template-columns:repeat(2,1fr)}
+  .tm-g{grid-template-columns:repeat(2,1fr)}
+  .meth-g{grid-template-columns:1fr}
+  .why-g{grid-template-columns:1fr}
+  .ct-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav{padding:0 24px}.nav-mid{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.97);backdrop-filter:blur(24px);
+  flex-direction:column;justify-content:center;align-items:center;gap:24px;z-index:999}
+  .nav-mid.open{display:flex}.burg{display:flex}
+  .hero{padding:100px 24px 60px}.sc{padding:100px 24px}
+  .srv-g,.case-g,.sect-g,.meth-g,.why-g{grid-template-columns:1fr}
+  .tm-g{grid-template-columns:repeat(2,1fr)}
+  .cta-sec{margin:0 24px;padding:48px 32px;flex-direction:column;text-align:center}
+  .ct-left,.ct-right{padding:36px 24px}
+  .fr{grid-template-columns:1fr}
+  .foot{padding:32px 24px;flex-direction:column;text-align:center}
+  .guar{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:24px}
+  .trust{padding:60px 24px}
+  .cur-d,.cur-r{display:none!important}
+}
+@media(max-width:480px){.tm-g,.guar{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+
+<canvas id="matrixC"></canvas>
+<canvas id="partC"></canvas>
+<div class="hex-grid"></div>
+<div class="scan"></div>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="cur-d" id="cD"></div>
+<div class="cur-r" id="cR"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">AILIX <span>CONSULTING</span></a>
+  <div class="nav-mid" id="nm">
+    <a href="#services" class="nav-l" onclick="cN()">Services</a>
+    <a href="#vibecoding" class="nav-l" onclick="cN()">Vibecoding</a>
+    <a href="#resultats" class="nav-l" onclick="cN()">Resultats</a>
+    <a href="#methode" class="nav-l" onclick="cN()">Methode</a>
+    <a href="#equipe" class="nav-l" onclick="cN()">Equipe</a>
+    <button class="nav-btn" onclick="goCD(event)"><em>INITIER_PROJET</em></button>
+  </div>
+  <div class="burg" id="bg" onclick="tM()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-tag"><div class="hero-tag-dot"></div><div class="hero-tag-box">LEADER DU VIBECODING EN FRANCE</div></div>
+  <h1>
+    <span class="hline"><span class="hline-in hline-w glitch" data-t="VOTRE EQUIPE">VOTRE EQUIPE</span></span>
+    <span class="hline"><span class="hline-in hline-cy">TECHNIQUE IA</span></span>
+    <span class="hline"><span class="hline-in hline-cy">EXTERNALISEE.</span></span>
+    <span class="hline"><span class="hline-in hline-sub">Developpeurs + Chef de projet + Expert IA — cle en main.</span></span>
+  </h1>
+  <p class="hero-p"><strong>40% plus rapide</strong>, <strong>40% moins cher</strong> que le dev traditionnel. Code 100% votre propriete. Zero acompte. Zero lock-in. Heberge en France.</p>
+  <div class="hero-btns">
+    <button class="btn-cyber" onclick="goCD(event)">DEMANDER UN AUDIT GRATUIT</button>
+    <a href="#services" class="btn-ghost2">DECOUVRIR NOS SERVICES</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hs-v">60<em>+</em></span><span class="hs-l">Projets livres</span></div>
+    <div class="hero-stat"><span class="hs-v">300<em>%</em></span><span class="hs-l">ROI moyen</span></div>
+    <div class="hero-stat"><span class="hs-v">22,1<em>M€</em></span><span class="hs-l">Economies</span></div>
+    <div class="hero-stat"><span class="hs-v">24<em>H</em></span><span class="hs-l">Reponse max</span></div>
+    <div class="hero-stat"><span class="hs-v">6<em>MOIS</em></span><span class="hs-l">Amortissement</span></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq"><div class="marq-t">
+  <span class="marq-i">React & Next.js</span><span class="marq-i">Claude 4.5</span><span class="marq-i">Supabase</span>
+  <span class="marq-i">GPT-5</span><span class="marq-i">Python</span><span class="marq-i">Cursor</span>
+  <span class="marq-i">Gemini 3.0</span><span class="marq-i">N8N</span><span class="marq-i">TensorFlow</span>
+  <span class="marq-i">Scaleway FR</span><span class="marq-i">TypeScript</span><span class="marq-i">Power BI</span>
+  <span class="marq-i">Mistral</span><span class="marq-i">PostgreSQL</span><span class="marq-i">Groq</span>
+  <span class="marq-i">React & Next.js</span><span class="marq-i">Claude 4.5</span><span class="marq-i">Supabase</span>
+  <span class="marq-i">GPT-5</span><span class="marq-i">Python</span><span class="marq-i">Cursor</span>
+  <span class="marq-i">Gemini 3.0</span><span class="marq-i">N8N</span><span class="marq-i">TensorFlow</span>
+  <span class="marq-i">Scaleway FR</span><span class="marq-i">TypeScript</span><span class="marq-i">Power BI</span>
+  <span class="marq-i">Mistral</span><span class="marq-i">PostgreSQL</span><span class="marq-i">Groq</span>
+</div></div>
+
+<!-- SERVICES -->
+<section class="sc" id="services">
+  <div class="sc-tag rv">SERVICES</div>
+  <h2 class="sc-h rv">Six piliers pour votre <em>transformation IA</em></h2>
+  <p class="sc-p rv">De la strategie au deploiement, une equipe complete pour chaque etape.</p>
+  <div class="srv-g rv">
+    <div class="srv" data-d="1"><div class="srv-num">01</div><span class="srv-tag">STRAT</span><h3>Conseil & Strategie IA</h3><p>Audit de maturite, identification des use cases prioritaires, roadmap, estimation ROI. Conduite du changement incluse.</p></div>
+    <div class="srv" data-d="2"><div class="srv-num">02</div><span class="srv-tag">LEARN</span><h3>Formation & Accompagnement</h3><p>Formations sur-mesure, ateliers co-creation, montee en competence de vos equipes sur les outils et methodes IA.</p></div>
+    <div class="srv" data-d="3"><div class="srv-num">03</div><span class="srv-tag">AUTO</span><h3>Automatisation Intelligente</h3><p>RPA, workflows automatises, synchronisation systemes. Reduisez les erreurs et liberez du temps a haute valeur ajoutee.</p></div>
+    <div class="srv" data-d="4"><div class="srv-num">04</div><span class="srv-tag">LLM</span><h3>Integration IA & LLM</h3><p>Deploiement LLM, agents IA, RAG, APIs intelligentes. Support client, analyse documentaire, assistants internes.</p></div>
+    <div class="srv" data-d="5"><div class="srv-num">05</div><span class="srv-tag">VIBE</span><h3>Developpement Vibecoding</h3><p>Applications sur-mesure, ERP, interfaces innovantes. +40% vitesse, code 100% proprietaire, zero lock-in.</p></div>
+    <div class="srv" data-d="6"><div class="srv-num">06</div><span class="srv-tag">DATA</span><h3>Data & Machine Learning</h3><p>Pipelines de donnees, modeles ML, analytics et BI. Prediction, anomalies, recommandation, pilotage data-driven.</p></div>
+  </div>
+</section>
+
+<!-- WHY AILIX -->
+<section class="sc">
+  <div class="sc-tag rv">POURQUOI AILIX</div>
+  <h2 class="sc-h rv">L'alternative aux ESN, freelances <em>et recrutement</em></h2>
+  <p class="sc-p rv">Equipe dediee, flexible, sans risque social, avec expertise IA incluse.</p>
+  <div class="why-g rv">
+    <div class="why-c"><div class="why-icon">&#9889;</div><h3>Mise en place immediate</h3><p>Operationnel en quelques jours. Pas 2 a 3 mois de recrutement. Votre equipe est deja prete.</p></div>
+    <div class="why-c"><div class="why-icon">&#9881;</div><h3>Management inclus</h3><p>Chef de projet technique dedie. Vous n'avez rien a coordonner. On pilote, vous validez.</p></div>
+    <div class="why-c"><div class="why-icon">&#9733;</div><h3>Zero risque social</h3><p>Pas de charges CDI, pas de risques employeur. Mensualites fixes et previsibles.</p></div>
+    <div class="why-c"><div class="why-icon">&#10047;</div><h3>Expert IA dedie</h3><p>Strategie IA incluse dans chaque engagement. Pas un cout supplementaire, un avantage concurrentiel.</p></div>
+  </div>
+</section>
+
+<!-- VIBECODING -->
+<section class="sc" id="vibecoding">
+  <div class="sc-tag rv">VIBECODING</div>
+  <h2 class="sc-h rv">Le vibecoding <em>change tout</em></h2>
+  <p class="sc-p rv">Expertise humaine + IA generative = code sur-mesure, plus vite, moins cher, sans compromis.</p>
+  <div class="tbl-wrap rv">
+    <table class="tbl"><thead><tr><th>CRITERE</th><th>NO-CODE / LOW-CODE</th><th>DEV TRADITIONNEL</th><th>VIBECODING — AILIX</th></tr></thead>
+    <tbody>
+      <tr><td>Rapidite</td><td>Rapide</td><td>Lente</td><td>+40% plus rapide</td></tr>
+      <tr><td>Cout</td><td>Moyens</td><td>Eleves</td><td>-40% moins cher</td></tr>
+      <tr><td>Sur-mesure</td><td>Tres limite</td><td>Total</td><td>Sans limites</td></tr>
+      <tr><td>Vendor lock-in</td><td>Eleve</td><td>Aucun</td><td>Aucun</td></tr>
+      <tr><td>Propriete du code</td><td>Non</td><td>Oui</td><td>100% client</td></tr>
+      <tr><td>Evolutivite</td><td>Contrainte</td><td>Maximale</td><td>Maximale</td></tr>
+      <tr><td>Fiabilite</td><td>Limitee</td><td>Tres bonne</td><td>Excellente</td></tr>
+    </tbody></table>
+  </div>
+  <div class="pills rv">
+    <span class="pill">0€ D'ACOMPTE</span><span class="pill">100% MENSUEL</span><span class="pill">CODE 100% CLIENT</span>
+    <span class="pill">ZERO LOCK-IN</span><span class="pill">RGPD FRANCE</span><span class="pill">SCALEWAY FR</span>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="sc" id="resultats">
+  <div class="sc-tag rv">RESULTATS</div>
+  <h2 class="sc-h rv">Ce qu'on a <em>deja livre</em></h2>
+  <p class="sc-p rv">Chaque projet se mesure en ROI, temps gagne et satisfaction client.</p>
+  <div class="case-g rv">
+    <div class="case"><div class="case-top"><span class="case-badge">[AUTOMATISATION]</span><h3>Automatisation Comptable</h3></div>
+    <div class="case-kpis"><div class="case-kpi"><span class="case-v">80%</span><span class="case-l">Temps gagne</span></div><div class="case-kpi"><span class="case-v">99,5%</span><span class="case-l">Precision</span></div><div class="case-kpi"><span class="case-v">300%</span><span class="case-l">ROI</span></div></div></div>
+    <div class="case"><div class="case-top"><span class="case-badge">[APPLICATION IA]</span><h3>Hub Formation IA</h3></div>
+    <div class="case-kpis"><div class="case-kpi"><span class="case-v">+150%</span><span class="case-l">Engagement</span></div><div class="case-kpi"><span class="case-v">90%</span><span class="case-l">Completion</span></div><div class="case-kpi"><span class="case-v">4.8/5</span><span class="case-l">Satisfaction</span></div></div></div>
+    <div class="case"><div class="case-top"><span class="case-badge">[AGENT IA]</span><h3>Assistant IA Admin</h3></div>
+    <div class="case-kpis"><div class="case-kpi"><span class="case-v">24/7</span><span class="case-l">Disponibilite</span></div><div class="case-kpi"><span class="case-v">95%</span><span class="case-l">Resolution</span></div><div class="case-kpi"><span class="case-v">-60%</span><span class="case-l">Couts</span></div></div></div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sc" id="methode">
+  <div class="sc-tag rv">METHODE</div>
+  <h2 class="sc-h rv">De l'audit au <em>deploiement</em></h2>
+  <p class="sc-p rv">Premiers resultats en 1 mois. Transformation durable a l'echelle de l'organisation.</p>
+  <div class="meth-g rv">
+    <div class="meth"><div class="meth-num">01</div><span class="meth-phase">Phase 1 — 1 mois</span><h3>Audit des opportunites</h3><p>Analyse organisation, identification use cases IA prioritaires, estimation ROI et budget.</p></div>
+    <div class="meth"><div class="meth-num">02</div><span class="meth-phase">Phase 2 — 6 mois</span><h3>Quick Wins & Strategie</h3><p>Deploiement des premiers cas d'usage a ROI rapide + cadrage transformation globale en parallele.</p></div>
+    <div class="meth"><div class="meth-num">03</div><span class="meth-phase">Phase 3 — 2-3 ans</span><h3>Deploiement progressif</h3><p>Industrialisation, montee en competence, extension a l'ensemble de l'organisation. Scale total.</p></div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="sc" id="secteurs">
+  <div class="sc-tag rv">SECTEURS</div>
+  <h2 class="sc-h rv">Des solutions pour <em>votre industrie</em></h2>
+  <div class="sect-g rv">
+    <div class="sect"><div class="sect-ico">&#127963;</div><div><h3>Administrations publiques</h3><p>Gestion documentaire, traitement automatise, assistants citoyens.</p></div></div>
+    <div class="sect"><div class="sect-ico">&#128202;</div><div><h3>Experts comptables</h3><p>Automatisation saisie, rapprochement bancaire, reporting.</p></div></div>
+    <div class="sect"><div class="sect-ico">&#127891;</div><div><h3>Organismes de formation</h3><p>Parcours adaptatifs, generation contenus, analytics.</p></div></div>
+    <div class="sect"><div class="sect-ico">&#129657;</div><div><h3>Sante</h3><p>Aide diagnostic, gestion documentaire, workflows conformite.</p></div></div>
+    <div class="sect"><div class="sect-ico">&#9881;</div><div><h3>PME industrielles</h3><p>Maintenance predictive, supply chain, controle qualite.</p></div></div>
+    <div class="sect"><div class="sect-ico">&#128188;</div><div><h3>Services & Conseil</h3><p>Processus, CRM intelligent, knowledge base IA.</p></div></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sc" id="equipe">
+  <div class="sc-tag rv">EQUIPE</div>
+  <h2 class="sc-h rv">Les humains derriere <em>l'intelligence</em></h2>
+  <p class="sc-p rv">Vibecoders, experts IA et chefs de projet dedies a votre reussite.</p>
+  <div class="tm-g rv">
+    <div class="tm"><div class="tm-av">AC</div><h3>Alexandre Cougnenc</h3><p>CEO — Expert IA/LLM</p></div>
+    <div class="tm"><div class="tm-av">TL</div><h3>Thomas Latronche</h3><p>Chef de projet IA</p></div>
+    <div class="tm"><div class="tm-av">JW</div><h3>Julien W.-Hueber</h3><p>Full-Stack & RPA</p></div>
+    <div class="tm"><div class="tm-av">GG</div><h3>Guillaume Guichard</h3><p>Vibecoder Full-Stack</p></div>
+    <div class="tm"><div class="tm-av">LP</div><h3>Lucas Porrini</h3><p>Vibecoder Full-Stack</p></div>
+    <div class="tm"><div class="tm-av">JL</div><h3>Jonathan Leone</h3><p>Vibecoder Full-Stack</p></div>
+    <div class="tm"><div class="tm-av">MM</div><h3>Mohamed Metlas</h3><p>Expert Low-coding</p></div>
+    <div class="tm"><div class="tm-av">++</div><h3>Reseau d'experts</h3><p>Specialistes on demand</p></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust rv">
+  <div class="sc-tag" style="justify-content:center;display:flex">REFERENCES</div>
+  <div class="trust-g">
+    <span class="trust-c">Kuehne+Nagel</span><span class="trust-c">Ministere de l'Interieur</span><span class="trust-c">Region Occitanie</span>
+    <span class="trust-c">Dept. Pyrenees-Orientales</span><span class="trust-c">OGF</span><span class="trust-c">Groupe Rand</span>
+    <span class="trust-c">Lacroix Savac</span><span class="trust-c">Aravati</span><span class="trust-c">Oreegami</span>
+    <span class="trust-c">Teaminside</span><span class="trust-c">Leader Occitanie</span>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec rv" style="margin-bottom:120px">
+  <div>
+    <h2>Pret a <em>accelerer</em> votre transformation ?</h2>
+    <div class="cta-feats"><span class="cta-f">0€ d'acompte</span><span class="cta-f">Reponse 24h</span><span class="cta-f">Audit gratuit</span></div>
+  </div>
+  <button class="btn-cyber" onclick="goCD(event)">LANCER UN PROJET</button>
+</div>
+
+<!-- CONTACT -->
+<section class="sc" id="contact">
+  <div class="sc-tag rv">CONTACT</div>
+  <h2 class="sc-h rv">Parlons de votre <em>projet</em></h2>
+  <div class="ct-grid rv" style="margin-top:48px">
+    <div class="ct-left">
+      <h3>Reponse sous 24h.</h3>
+      <p>Decrivez votre besoin — notre equipe vous propose une analyse gratuite, sans engagement.</p>
+      <div class="ct-links">
+        <a href="mailto:contact@ailix.ai" class="ct-lnk">contact@ailix.ai</a>
+        <a href="tel:+33632455372" class="ct-lnk">06 32 45 53 72</a>
+        <a href="https://linkedin.com/company/ailix-consulting" class="ct-lnk">LinkedIn — Ailix Consulting</a>
+        <a class="ct-lnk">Montpellier (siege) / Paris / National</a>
+      </div>
+    </div>
+    <div class="ct-right">
+      <form onsubmit="return subF(event)">
+        <div class="fr"><div class="fg"><input class="fi" placeholder="NOM" required/></div><div class="fg"><input class="fi" type="email" placeholder="EMAIL" required/></div></div>
+        <div class="fr"><div class="fg"><input class="fi" placeholder="ENTREPRISE"/></div><div class="fg"><input class="fi" type="tel" placeholder="TELEPHONE"/></div></div>
+        <div class="fg"><textarea class="fi" placeholder="VOTRE PROJET..."></textarea></div>
+        <button type="submit" class="fs">ENVOYER MA DEMANDE &#8594;</button>
+      </form>
+    </div>
+  </div>
+  <div class="guar rv">
+    <div class="guar-i"><strong>0€ ACOMPTE</strong><span>Paiement 100% mensuel</span></div>
+    <div class="guar-i"><strong>CODE CLIENT</strong><span>100% votre propriete</span></div>
+    <div class="guar-i"><strong>FRANCE</strong><span>Scaleway, RGPD</span></div>
+    <div class="guar-i"><strong>24H REPONSE</strong><span>Accompagnement humain</span></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="foot">
+  <div class="foot-l">© 2026 AILIX.AI — SIRET 980 965 297 00024 — 10 Place F. Heritier, 34000 Montpellier — Hebergement souverain France</div>
+  <div class="foot-r"><a href="https://ailixconsulting.com">SITE</a><a href="https://linkedin.com/company/ailix-consulting">LINKEDIN</a><a href="mailto:contact@ailix.ai">EMAIL</a></div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="cd" id="cdO"><div class="cd-warn">&#9888; SYSTEME_ACTIVE &#9888;</div>
+<div class="cd-num" id="cdN">60</div><p class="cd-sub">secondes estimees avant prise en charge de votre projet par notre equipe.</p>
+<button class="cd-btn" onclick="closeCD()">INITIER_PROJET &#8594;</button></div>
+
+<script>
+/* ===== MATRIX RAIN ===== */
+(function(){
+const c=document.getElementById('matrixC'),ctx=c.getContext('2d');
+let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+const chars='AILIXCONSULTING01アイリクス>_{}[]'.split('');
+const fs=13,cols=()=>Math.floor(W/fs);
+let drops=Array(cols()).fill(1);
+addEventListener('resize',()=>{drops=Array(cols()).fill(1)});
+let mx=0.5,my=0.5;
+document.addEventListener('mousemove',e=>{mx=e.clientX/W;my=e.clientY/H});
+function draw(){
+  ctx.fillStyle='rgba(0,0,0,0.06)';ctx.fillRect(0,0,W,H);
+  ctx.font=fs+'px JetBrains Mono,monospace';
+  for(let i=0;i<drops.length;i++){
+    const x=i*fs,y=drops[i]*fs;
+    const dx=Math.abs(x/W-mx),dy=Math.abs(y/H-my),d=Math.sqrt(dx*dx+dy*dy);
+    const near=d<0.2;
+    if(near){
+      ctx.fillStyle=`rgba(255,45,149,${0.8-d*3})`;
+    }else{
+      ctx.fillStyle=`rgba(0,240,255,${0.25-d*0.15})`;
+    }
+    ctx.fillText(chars[Math.random()*chars.length|0],x,y);
+    if(y>H&&Math.random()>0.975)drops[i]=0;
+    drops[i]++;
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+})();
+
+/* ===== WEBGL PARTICLES ===== */
+(function(){
+const c=document.getElementById('partC'),gl=c.getContext('webgl',{alpha:true,antialias:false});
+if(!gl)return;
+let W,H,mx=0.5,my=0.5,t=0;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;gl.viewport(0,0,W,H)}
+rs();addEventListener('resize',rs);
+document.addEventListener('mousemove',e=>{mx=e.clientX/W;my=1-e.clientY/H});
+const N=4000,pos=new Float32Array(N*3),vel=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*2;pos[i*3+1]=(Math.random()-0.5)*2;pos[i*3+2]=Math.random();
+vel[i*3]=(Math.random()-0.5)*0.002;vel[i*3+1]=(Math.random()-0.5)*0.002}
+const vs=`attribute vec3 p;attribute vec3 v;uniform float t;uniform vec2 m;uniform vec2 r;varying float a;
+void main(){vec3 q=p;q.x+=sin(t*0.3+p.y*4.0)*0.03+v.x*t;q.y+=cos(t*0.2+p.x*3.0)*0.03+v.y*t;
+vec2 d=(m-0.5)*2.0;float dist=distance(q.xy,d);float inf=smoothstep(0.5,0.0,dist);
+q.xy+=normalize(q.xy-d+0.001)*inf*0.12;a=0.08+inf*0.7;
+gl_PointSize=(1.0+inf*4.0+p.z*2.0)*(r.y/900.0);gl_Position=vec4(q.xy,0.0,1.0);}`;
+const fs2=`precision mediump float;varying float a;
+void main(){float r=length(gl_PointCoord-0.5);if(r>0.5)discard;
+float s=smoothstep(0.5,0.05,r)*a;gl_FragColor=vec4(0.0,0.94,1.0,s);}`;
+function mkS(t,s){const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh}
+const pg=gl.createProgram();gl.attachShader(pg,mkS(gl.VERTEX_SHADER,vs));gl.attachShader(pg,mkS(gl.FRAGMENT_SHADER,fs2));
+gl.linkProgram(pg);gl.useProgram(pg);
+const pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW);
+const pl=gl.getAttribLocation(pg,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,vel,gl.STATIC_DRAW);
+const vl=gl.getAttribLocation(pg,'v');gl.enableVertexAttribArray(vl);gl.vertexAttribPointer(vl,3,gl.FLOAT,false,0,0);
+const tl=gl.getUniformLocation(pg,'t'),ml=gl.getUniformLocation(pg,'m'),rl=gl.getUniformLocation(pg,'r');
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.clearColor(0,0,0,0);
+function draw(){t+=0.006;gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(tl,t);gl.uniform2f(ml,mx,my);gl.uniform2f(rl,W,H);
+gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.vertexAttribPointer(pl,3,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.vertexAttribPointer(vl,3,gl.FLOAT,false,0,0);
+gl.drawArrays(gl.POINTS,0,N);requestAnimationFrame(draw)}draw();
+})();
+
+/* ===== CURSOR ===== */
+const cD=document.getElementById('cD'),cR=document.getElementById('cR');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY});
+document.addEventListener('mousedown',()=>cR.classList.add('click'));
+document.addEventListener('mouseup',()=>cR.classList.remove('click'));
+function animC(){rx+=(cx-rx)*0.12;ry+=(cy-ry)*0.12;
+cD.style.transform=`translate(${cx-2.5}px,${cy-2.5}px)`;
+cR.style.transform=`translate(${rx-22}px,${ry-22}px)`;
+requestAnimationFrame(animC)}animC();
+document.querySelectorAll('a,button,.srv,.case,.tm,.sect,.trust-c,.pill,.why-c,.nav-l,.nav-btn').forEach(el=>{
+el.addEventListener('mouseenter',()=>cR.classList.add('hov'));
+el.addEventListener('mouseleave',()=>cR.classList.remove('hov'))});
+
+/* ===== REVEAL ===== */
+const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target)}})},
+{threshold:0.06,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* ===== NAV ===== */
+addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('s',scrollY>60)});
+function tM(){document.getElementById('nm').classList.toggle('open');document.getElementById('bg').classList.toggle('on')}
+function cN(){document.getElementById('nm').classList.remove('open');document.getElementById('bg').classList.remove('on')}
+
+/* ===== COUNTDOWN ===== */
+let cdI;
+function goCD(e){e.preventDefault();document.getElementById('cdO').classList.add('on');
+let s=60;const n=document.getElementById('cdN');n.textContent=s;
+clearInterval(cdI);cdI=setInterval(()=>{s--;n.textContent=s;if(s<=0){clearInterval(cdI);closeCD()}},1000)}
+function closeCD(){document.getElementById('cdO').classList.remove('on');clearInterval(cdI);
+document.getElementById('contact').scrollIntoView({behavior:'smooth'})}
+
+/* ===== FORM ===== */
+function subF(e){e.preventDefault();alert('Transmission reussie. Notre equipe vous recontacte sous 24h.');e.target.reset();return false}
+
+/* ===== SMOOTH SCROLL ===== */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();
+const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+</script>
+</body>
+</html>
